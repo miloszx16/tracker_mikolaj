@@ -1,0 +1,14 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: Georgia, serif;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 48px;
+}
