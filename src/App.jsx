@@ -118,7 +118,7 @@ export default function App() {
           <p className="eyebrow"><span className="eyebrow-rule" />ODLICZANIE DO WIGILII</p>
           <h1 id="page-title">Najpiękniejsza<br />noc jest coraz bliżej.</h1>
           <p className="countdown-caption">Do pierwszej gwiazdki pozostało</p>
-          <div className="countdown" aria-label="Odliczanie do świąt">
+          <div className="countdown" aria-label={`Pozostało ${countdown.days} ${pluralDays(countdown.days)}, ${countdown.hours} godzin, ${countdown.minutes} minut i ${countdown.seconds} sekund`} aria-live="off">
             <div className="countdown-days"><span>{countdown.days}</span><span className="days-label">{pluralDays(countdown.days)}</span></div>
             <div className="countdown-small">
               <span><strong>{pad(countdown.hours)}</strong><small>godz.</small></span>
@@ -142,7 +142,7 @@ export default function App() {
               <p className="eyebrow"><span className="eyebrow-rule" />CENTRUM DOWODZENIA</p>
               <h2>Mikołaj w drodze</h2>
             </div>
-            <span className="flight-status"><span className="live-dot" />LOT PRÓBNY</span>
+            <span className="flight-status"><span className="live-dot" />SYMULACJA LOTU</span>
           </div>
 
           <div className="flight-scene" role="img" aria-label="Ilustracja sań Mikołaja lecących po zimowym niebie">
@@ -153,7 +153,7 @@ export default function App() {
             <div className="flight-path" aria-hidden="true" />
             <SleighIllustration progress={flightProgress} />
             <div className="scene-horizon" aria-hidden="true"><span /><span /><span /></div>
-            <span className="scene-coordinates">78° 13' N&nbsp; / &nbsp;15° 38' E</span>
+            <span className="scene-coordinates">POZYCJA SYMULOWANA</span>
           </div>
 
           <div className="flight-footer">

@@ -109,6 +109,15 @@ body {
   font-size: 15px;
 }
 
+.topbar-link:hover {
+  color: var(--berry);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--berry);
+  outline-offset: 4px;
+}
+
 .dashboard {
   flex: 1;
   display: grid;
