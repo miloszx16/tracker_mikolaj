@@ -33,6 +33,55 @@ function pad(value) {
   return String(value).padStart(2, '0')
 }
 
+function SleighIllustration() {
+  return (
+    <svg className="sleigh-art" viewBox="0 0 600 260" aria-hidden="true">
+      <g className="reindeer reindeer-back" transform="translate(64 83)">
+        <path className="reindeer-antlers" d="M59 22 64 9 73 4M65 11 58 5M72 5 71 0" />
+        <ellipse className="reindeer-body" cx="34" cy="39" rx="27" ry="15" />
+        <path className="reindeer-neck" d="m52 35 13-16 13 3-4 14-13 9" />
+        <circle className="reindeer-head" cx="77" cy="22" r="10" />
+        <circle className="reindeer-nose" cx="86" cy="24" r="3" />
+        <path className="reindeer-leg" d="m23 49-3 19m15-18-1 19m14-20 5 19m12-25 7 15" />
+        <path className="reindeer-tail" d="m9 37-9-6" />
+      </g>
+      <g className="reindeer reindeer-mid" transform="translate(159 64)">
+        <path className="reindeer-antlers" d="M59 22 64 9 73 4M65 11 58 5M72 5 71 0" />
+        <ellipse className="reindeer-body" cx="34" cy="39" rx="27" ry="15" />
+        <path className="reindeer-neck" d="m52 35 13-16 13 3-4 14-13 9" />
+        <circle className="reindeer-head" cx="77" cy="22" r="10" />
+        <circle className="reindeer-nose" cx="86" cy="24" r="3" />
+        <path className="reindeer-leg" d="m23 49-3 19m15-18-1 19m14-20 5 19m12-25 7 15" />
+        <path className="reindeer-tail" d="m9 37-9-6" />
+      </g>
+      <g className="reindeer reindeer-front" transform="translate(254 76)">
+        <path className="reindeer-antlers" d="M59 22 64 9 73 4M65 11 58 5M72 5 71 0" />
+        <ellipse className="reindeer-body" cx="34" cy="39" rx="27" ry="15" />
+        <path className="reindeer-neck" d="m52 35 13-16 13 3-4 14-13 9" />
+        <circle className="reindeer-head" cx="77" cy="22" r="10" />
+        <circle className="reindeer-nose" cx="86" cy="24" r="3" />
+        <path className="reindeer-leg" d="m23 49-3 19m15-18-1 19m14-20 5 19m12-25 7 15" />
+        <path className="reindeer-tail" d="m9 37-9-6" />
+      </g>
+      <path className="reins" d="M146 104c29-1 23-22 42-22m48 2c26 1 17 20 38 21m47-12c18 0 16 15 35 14" />
+      <g className="sleigh">
+        <path className="sleigh-runner" d="M348 153c14 20 57 23 90 14 12-4 18-12 17-20m-105 6c7 12 20 17 35 18" />
+        <path className="sleigh-body" d="m352 119 95 1-13 27c-4 8-17 11-27 8l-43-13c-12-4-18-11-12-23Z" />
+        <path className="sleigh-trim" d="M359 126h75m-61 16 36 10" />
+        <path className="santa-coat" d="m401 119 8-38 34-4 14 41-21 7Z" />
+        <path className="santa-belt" d="m405 108 44 2" />
+        <circle className="santa-head" cx="426" cy="70" r="17" />
+        <path className="santa-beard" d="M410 69c5 12 25 15 33 1l-2 17c-8 12-24 8-30-2Z" />
+        <path className="santa-hat" d="m411 61 5-18 28 4 5 20-16-9Z" />
+        <circle className="santa-hat-tip" cx="414" cy="43" r="5" />
+        <path className="santa-arm" d="m408 86-17 17 12 9" />
+        <path className="santa-mitten" d="m399 109 7-3 5 5-5 7-8-3Z" />
+      </g>
+      <path className="flight-trail" d="M52 182c84 18 153 1 220 9 41 5 74 1 99-7" />
+    </svg>
+  )
+}
+
 export default function App() {
   const [now, setNow] = useState(() => new Date())
   const target = getChristmasTarget(now)
@@ -96,7 +145,7 @@ export default function App() {
             <span className="scene-star star-two" aria-hidden="true">✳</span>
             <span className="scene-star star-three" aria-hidden="true">✦</span>
             <div className="flight-path" aria-hidden="true" />
-            <div className="sleigh-placeholder" aria-hidden="true">🛷 🎅</div>
+            <SleighIllustration />
             <div className="scene-horizon" aria-hidden="true"><span /><span /><span /></div>
             <span className="scene-coordinates">78° 13' N&nbsp; / &nbsp;15° 38' E</span>
           </div>
