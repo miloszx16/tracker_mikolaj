@@ -34,8 +34,10 @@ function pad(value) {
 }
 
 function SleighIllustration({ progress }) {
+  const flightOffset = `${progress / 10 - 5}%`
+
   return (
-    <svg className="sleigh-art" style={{ '--flight-progress': `${progress}%` }} viewBox="0 0 600 260" aria-hidden="true">
+    <svg className="sleigh-art" style={{ '--flight-progress': `${progress}%`, '--flight-offset': flightOffset }} viewBox="0 0 600 260" aria-hidden="true">
       <g className="reindeer reindeer-back" transform="translate(64 83)">
         <path className="reindeer-antlers" d="M59 22 64 9 73 4M65 11 58 5M72 5 71 0" />
         <ellipse className="reindeer-body" cx="34" cy="39" rx="27" ry="15" />

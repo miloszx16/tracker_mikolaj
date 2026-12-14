@@ -435,6 +435,8 @@ p {
   bottom: 31%;
   width: 100%;
   overflow: visible;
+  transform: translateX(var(--flight-offset));
+  transition: transform 900ms linear;
 }
 
 .reindeer-body,
@@ -609,4 +611,262 @@ p {
   display: block;
   background: var(--berry);
   transition: width 900ms linear;
+}
+
+.countdown-panel,
+.flight-panel {
+  animation: arrive 700ms both;
+}
+
+.flight-panel {
+  animation-delay: 120ms;
+}
+
+.scene-star {
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+.star-two {
+  animation-delay: 900ms;
+}
+
+.star-three {
+  animation-delay: 1.6s;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@media (max-width: 1050px) {
+  .page-shell {
+    width: min(100% - 64px, 860px);
+  }
+
+  .dashboard {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 35px;
+  }
+
+  .countdown-panel {
+    padding-left: 0;
+  }
+
+  .countdown-panel h1 {
+    font-size: 47px;
+  }
+
+  .countdown-days {
+    font-size: 86px;
+  }
+
+  .countdown {
+    gap: 16px;
+  }
+
+  .countdown-small {
+    gap: 6px;
+  }
+
+  .flight-panel {
+    padding: 21px 20px 18px;
+  }
+
+  .flight-scene {
+    height: 270px;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    width: min(100% - 40px, 560px);
+  }
+
+  .topbar {
+    height: 78px;
+  }
+
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding: 42px 0 46px;
+  }
+
+  .countdown-panel h1 {
+    font-size: 52px;
+  }
+
+  .countdown-days {
+    font-size: 102px;
+  }
+
+  .countdown {
+    gap: 25px;
+  }
+
+  .countdown-small {
+    gap: 10px;
+  }
+
+  .countdown-footer {
+    margin-top: 24px;
+  }
+
+  .flight-panel {
+    padding: 23px 22px 19px;
+  }
+
+  .flight-scene {
+    height: 300px;
+  }
+}
+
+@media (max-width: 430px) {
+  .page-shell {
+    width: calc(100% - 32px);
+  }
+
+  .topbar {
+    height: 70px;
+  }
+
+  .wordmark {
+    gap: 8px;
+    font-size: 9px;
+  }
+
+  .wordmark-mark {
+    width: 31px;
+    height: 31px;
+    font-size: 17px;
+  }
+
+  .topbar-date {
+    gap: 6px;
+    font-size: 7px;
+    letter-spacing: 0.4px;
+  }
+
+  .topbar-date .live-dot {
+    width: 6px;
+    height: 6px;
+    flex-basis: 6px;
+  }
+
+  .topbar-link {
+    gap: 4px;
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  .dashboard {
+    gap: 31px;
+    padding-top: 34px;
+  }
+
+  .countdown-panel h1 {
+    font-size: 40px;
+  }
+
+  .countdown-days {
+    gap: 7px;
+    font-size: 78px;
+  }
+
+  .days-label {
+    font-size: 12px;
+  }
+
+  .countdown {
+    gap: 14px;
+    min-height: 100px;
+  }
+
+  .countdown-small {
+    gap: 5px;
+    padding-bottom: 5px;
+  }
+
+  .countdown-small strong {
+    font-size: 16px;
+  }
+
+  .countdown-small small {
+    font-size: 8px;
+  }
+
+  .flight-panel {
+    padding: 19px 15px 16px;
+  }
+
+  .flight-heading h2 {
+    font-size: 23px;
+  }
+
+  .flight-status {
+    gap: 6px;
+    padding: 7px;
+    font-size: 7px;
+  }
+
+  .flight-scene {
+    height: 245px;
+  }
+
+  .flight-footer {
+    align-items: flex-start;
+  }
+
+  .flight-location small {
+    font-size: 7px;
+  }
+
+  .flight-distance {
+    gap: 3px;
+    font-size: 8px;
+  }
+
+  .flight-distance strong {
+    font-size: 14px;
+  }
+
+  .page-footer {
+    gap: 12px;
+    font-size: 10px;
+  }
+
+  .footer-note {
+    font-size: 6px;
+    letter-spacing: 0.4px;
+    text-align: right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
