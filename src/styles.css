@@ -289,3 +289,324 @@ p {
   color: var(--berry);
   font-size: 12px;
 }
+
+.flight-panel {
+  min-width: 0;
+  padding: 27px 27px 22px;
+  border: 1px solid #dfe4dc;
+  background: #edf0e9;
+  box-shadow: 0 15px 40px #173d360b;
+}
+
+.flight-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.flight-heading .eyebrow {
+  font-size: 8px;
+}
+
+.flight-heading h2 {
+  margin: 8px 0 0;
+  color: var(--forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.flight-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 9px;
+  color: var(--forest-soft);
+  border: 1px solid #d0dbd0;
+  background: #f5f6f0;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  white-space: nowrap;
+}
+
+.flight-status .live-dot {
+  width: 6px;
+  height: 6px;
+  flex-basis: 6px;
+}
+
+.flight-scene {
+  position: relative;
+  height: 310px;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #244b43;
+  background-image: radial-gradient(#ffffff25 0.7px, transparent 0.7px), linear-gradient(155deg, #2d5a50, #1d403b 77%);
+  background-size: 31px 31px, auto;
+}
+
+.flight-scene::before,
+.flight-scene::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+}
+
+.flight-scene::before {
+  width: 260px;
+  height: 260px;
+  top: -115px;
+  right: -54px;
+  border: 1px solid #ffffff0d;
+  border-radius: 50%;
+  box-shadow: 0 0 0 30px #ffffff08, 0 0 0 70px #ffffff06;
+}
+
+.flight-scene::after {
+  inset: auto 0 0;
+  height: 90px;
+  background: linear-gradient(0deg, #14332fcc, transparent);
+}
+
+.scene-moon {
+  position: absolute;
+  top: 35px;
+  right: 51px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #e8dfb374;
+  border-radius: 50%;
+  background: #e8dfb3;
+  box-shadow: 0 0 27px #e8dfb32c;
+}
+
+.scene-moon::after {
+  position: absolute;
+  top: -5px;
+  left: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #244b43;
+  content: "";
+}
+
+.scene-star {
+  position: absolute;
+  color: #e7d9a8;
+  font-size: 12px;
+}
+
+.star-one { top: 47px; left: 16%; }
+.star-two { top: 103px; left: 40%; font-size: 8px; }
+.star-three { top: 79px; right: 19%; font-size: 7px; }
+
+.flight-path {
+  position: absolute;
+  top: 34%;
+  left: 8%;
+  width: 66%;
+  height: 31%;
+  border-top: 1px dashed #e7d9a870;
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}
+
+.flight-path::before {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e7d9a8;
+  box-shadow: 0 0 10px #e7d9a8;
+  content: "";
+}
+
+.sleigh-art {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 31%;
+  width: 100%;
+  overflow: visible;
+}
+
+.reindeer-body,
+.reindeer-neck,
+.reindeer-head {
+  fill: #d7c59c;
+}
+
+.reindeer-antlers,
+.reindeer-leg,
+.reindeer-tail {
+  fill: none;
+  stroke: #d7c59c;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.reindeer-nose,
+.santa-hat-tip {
+  fill: #dc6555;
+}
+
+.reins {
+  fill: none;
+  stroke: #d7c59c;
+  stroke-width: 1.5;
+}
+
+.sleigh-runner,
+.sleigh-trim {
+  fill: none;
+  stroke: #d6bd82;
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.sleigh-body,
+.santa-coat,
+.santa-hat {
+  fill: #cb5145;
+}
+
+.santa-belt {
+  stroke: #f0d892;
+  stroke-width: 3;
+}
+
+.santa-head,
+.santa-mitten {
+  fill: #e4b996;
+}
+
+.santa-beard,
+.santa-hat-tip {
+  stroke: #f5eee0;
+  stroke-width: 2;
+}
+
+.santa-arm {
+  fill: none;
+  stroke: #cb5145;
+  stroke-linecap: round;
+  stroke-width: 10;
+}
+
+.flight-trail {
+  fill: none;
+  stroke: #e7d9a85c;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.scene-horizon {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 76px;
+  background: #173a35;
+  clip-path: polygon(0 53%, 10% 47%, 18% 63%, 31% 29%, 42% 60%, 53% 43%, 65% 69%, 77% 33%, 87% 57%, 100% 42%, 100% 100%, 0 100%);
+}
+
+.scene-horizon span {
+  position: absolute;
+  bottom: 0;
+  width: 35%;
+  height: 56px;
+  background: #20463e;
+  clip-path: polygon(0 100%, 37% 22%, 58% 67%, 76% 38%, 100% 100%);
+}
+
+.scene-horizon span:nth-child(1) { left: 7%; }
+.scene-horizon span:nth-child(2) { right: 17%; height: 69px; }
+.scene-horizon span:nth-child(3) { right: -9%; height: 45px; }
+
+.scene-coordinates {
+  position: absolute;
+  z-index: 3;
+  right: 12px;
+  bottom: 10px;
+  color: #d8e1d3a6;
+  font-size: 8px;
+  letter-spacing: 0.6px;
+}
+
+.flight-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 19px 0 14px;
+}
+
+.flight-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.location-pin {
+  color: var(--berry);
+  font-size: 23px;
+}
+
+.flight-location > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.flight-location small {
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.65px;
+}
+
+.flight-location strong {
+  color: var(--forest);
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.flight-distance {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.flight-distance strong {
+  color: var(--forest);
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.route-progress {
+  height: 3px;
+  overflow: hidden;
+  background: #d3dad1;
+}
+
+.route-progress span {
+  height: 100%;
+  display: block;
+  background: var(--berry);
+  transition: width 900ms linear;
+}
