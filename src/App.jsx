@@ -33,9 +33,9 @@ function pad(value) {
   return String(value).padStart(2, '0')
 }
 
-function SleighIllustration() {
+function SleighIllustration({ progress }) {
   return (
-    <svg className="sleigh-art" viewBox="0 0 600 260" aria-hidden="true">
+    <svg className="sleigh-art" style={{ '--flight-progress': `${progress}%` }} viewBox="0 0 600 260" aria-hidden="true">
       <g className="reindeer reindeer-back" transform="translate(64 83)">
         <path className="reindeer-antlers" d="M59 22 64 9 73 4M65 11 58 5M72 5 71 0" />
         <ellipse className="reindeer-body" cx="34" cy="39" rx="27" ry="15" />
@@ -86,7 +86,11 @@ export default function App() {
   const [now, setNow] = useState(() => new Date())
   const target = getChristmasTarget(now)
   const countdown = getCountdown(now, target)
+  const flightProgress = Math.floor(((now.getTime() / 1000) % 90) / 90 * 100)
+  const flightDistance = Math.round(flightProgress * 40075 / 100)
+  const flightLocation = flightProgress < 34 ? 'Nad Arktyką' : flightProgress < 68 ? 'Wyspy Svalbard' : 'Ocean Arktyczny'
   const dateLabel = target.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' })
+  const formatDistance = new Intl.NumberFormat('pl-PL').format(flightDistance)
 
   useEffect(() => {
     const timerId = window.setInterval(() => setNow(new Date()), 1000)
@@ -145,16 +149,16 @@ export default function App() {
             <span className="scene-star star-two" aria-hidden="true">✳</span>
             <span className="scene-star star-three" aria-hidden="true">✦</span>
             <div className="flight-path" aria-hidden="true" />
-            <SleighIllustration />
+            <SleighIllustration progress={flightProgress} />
             <div className="scene-horizon" aria-hidden="true"><span /><span /><span /></div>
             <span className="scene-coordinates">78° 13' N&nbsp; / &nbsp;15° 38' E</span>
           </div>
 
           <div className="flight-footer">
-            <div className="flight-location"><span className="location-pin" aria-hidden="true">⌖</span><span><small>AKTUALNA LOKALIZACJA</small><strong>Biegun Północny</strong></span></div>
-            <div className="flight-distance"><strong>0</strong><span>km / 40 075 km</span></div>
+            <div className="flight-location"><span className="location-pin" aria-hidden="true">⌖</span><span><small>AKTUALNA LOKALIZACJA</small><strong>{flightLocation}</strong></span></div>
+            <div className="flight-distance"><strong>{formatDistance}</strong><span>km / 40 075 km</span></div>
           </div>
-          <div className="route-progress" role="progressbar" aria-label="Postęp trasy Mikołaja" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span /></div>
+          <div className="route-progress" role="progressbar" aria-label="Postęp trasy Mikołaja" aria-valuenow={flightProgress} aria-valuetext={`${flightProgress}% trasy`} aria-valuemin="0" aria-valuemax="100"><span style={{ width: `${flightProgress}%` }} /></div>
         </div>
       </section>
 
